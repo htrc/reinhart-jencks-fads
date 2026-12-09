@@ -628,7 +628,10 @@
       <div id="keyword-filter">
         <label>FILTER RESULTS BY KEYWORD:</label>
         <div style="display:flex; gap:4px;">
-          <input id="search" type="text" placeholder="Author" onkeyup="showSuggestions()" />
+          <input id="search" type="text" placeholder="Author" autocomplete="off"
+            aria-label="Search the diagram by author name"
+            onkeyup="if (event.key !== 'Enter') showSuggestions()"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); highlightText(); document.getElementById('suggestions').style.display = 'none'; }" />
           <button onclick="highlightText()">Search</button>
           <button onclick="resetPage()">Reset</button>
         </div>

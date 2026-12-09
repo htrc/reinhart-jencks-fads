@@ -88,7 +88,8 @@
     }
 
     /* Keyword filter and suggestions*/
-    #keyword-filter {
+    #keyword-filter,
+    #zoom-controls {
       position: relative;
       width: 300px;
       z-index: 10;
@@ -103,7 +104,8 @@
     }
 
     #keyword-filter input,
-    #keyword-filter button {
+    #keyword-filter button,
+    #zoom-controls button {
       padding: 6px 8px;
       background: black;
       border: 2px solid var(--maincolor);
@@ -111,7 +113,8 @@
       font-size: 12px;
     }
 
-    #keyword-filter button {
+    #keyword-filter button,
+    #zoom-controls button {
       cursor: pointer;
     }
 
@@ -637,7 +640,7 @@
         <div id="author-search-details" class="author-popup static-author-popup" style="display:none;"></div>
       </div>
       <!-- reset/center zoom button -->
-      <div id="keyword-filter" style="width:75px;">
+      <div id="zoom-controls" style="width:75px;">
         <button id="reset-zoom" onclick="">Reset Zoom</button>
       </div>
       <!-- Slider -->

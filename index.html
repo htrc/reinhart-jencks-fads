@@ -588,10 +588,30 @@
       /* Aqua green, or whatever you like */
       opacity: 1 !important;
       font-weight: bold;
-      filter: drop-shadow(0 0 3px #00ffc7);
-      text-shadow: 0 0 8px #fff, 0 0 14px #00ffc7;
-      transition: fill 0.3s, filter 0.3s;
+      /* A dark outline drawn behind the fill, instead of a glow. The previous
+         rule stacked three glows (a drop-shadow filter plus two text-shadows,
+         one of them white); the white one bled over the cyan glyphs and
+         destroyed the edge contrast, leaving the names blurred. */
+      paint-order: stroke fill;
+      stroke: #05140f;
+      stroke-width: 2.5px;
+      stroke-linejoin: round;
+      stroke-opacity: 0.9;
+      transition: fill 0.3s;
       z-index: 10;
+    }
+
+    /* The diagram is a scanned PNG (#original-jencks-underlay) with vector
+       text laid on top, so every author name exists twice. Highlighted, both
+       renderings show and they do not align, because the overlay font is not
+       the scan's font. Fade the scan while any highlight is active; with no
+       filter on there is no .htdl-highlight, so the diagram is untouched. */
+    #svgContainer svg #original-jencks-underlay {
+      transition: opacity 0.3s ease;
+    }
+
+    #svgContainer svg:has(text.htdl-highlight) #original-jencks-underlay {
+      opacity: 0.35;
     }
 
     /* Make sure the popups are on top of everything else */

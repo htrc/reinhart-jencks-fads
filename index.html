@@ -1341,28 +1341,6 @@
       }
     });
 
-    // Fixed menu initialization
-    //const btn = document.getElementById('filter-dropdown-btn');
-    //const menu = document.getElementById('filter-dropdown-menu');
-
-    // Hide menu when clicking elsewhere
-    document.addEventListener('click', () => {
-      menu.style.display = 'none';
-    });
-
-    // Toggle filter states on click
-    menu.addEventListener('click', function (e) {
-      if (e.target.closest('.dropdown-option')) {
-        const key = e.target.closest('.dropdown-option').dataset.key;
-        filterStates[key] = !filterStates[key];
-        renderDropdownMenu();
-        menu.style.display = 'block'; // keep open for multiple selection
-
-        // Call function to update SVG based on filters
-        applyFilters();
-      }
-    });
-
   </script>
 </body>
 

@@ -139,6 +139,13 @@
       color: black;
     }
 
+    .suggestions .no-match {
+      color: #999;
+      font-style: italic;
+      cursor: default;
+      padding: 4px 8px;
+    }
+
     .author-popup {
       background: #181818;
       color: var(--maincolor);
@@ -1250,7 +1257,17 @@
       const box = document.getElementById("suggestions");
       if (!input) { box.style.display = "none"; return; }
       const matches = namesList.filter(name => name.includes(input));
-      if (!matches.length) { box.style.display = "none"; return; }
+      // Say so when nothing matches. Hiding the box left the user unable to
+      // tell "no such author" from "the page is broken".
+      if (!matches.length) {
+        box.innerHTML =
+          '<div class="no-match">No author matches &ldquo;' +
+          document.getElementById("search").value.trim()
+            .replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) +
+          '&rdquo;</div>';
+        box.style.display = "block";
+        return;
+      }
       box.innerHTML = matches.map(m =>
         `<div onclick="selectSuggestion('${m.replace(/'/g, "\\'")}')">${m.replace(/\b\w/g, c => c.toUpperCase())}</div>`
       ).join("");
